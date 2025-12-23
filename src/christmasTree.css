@@ -1,0 +1,70 @@
+.tree {
+  display: grid;
+  gap: 3px;
+  background: #0b1d2a;
+  padding: 16px;
+  border-radius: 12px;
+}
+
+/* 큰 버전 */
+.tree.large {
+  grid-template-columns: repeat(17, 18px);
+}
+
+/* 공통 픽셀 */
+.pixel {
+  width: 18px;
+  height: 18px;
+  image-rendering: pixelated;
+}
+
+/* 잎 */
+.leaf {
+  background: #1f8f4a;
+  box-shadow: inset -2px -2px 0 #146b36;
+}
+
+/* 장식 */
+.ornament {
+  background: #ff4d4d;
+  border-radius: 50%;
+  box-shadow: inset -2px -2px 0 #b83232;
+  animation: blink 1.4s infinite steps(2);
+}
+
+/* 별 */
+.star {
+  background: #ffd966;
+  box-shadow: 0 0 8px #ffd966;
+  animation: blink 1s infinite steps(2);
+}
+
+/* 줄기 */
+.trunk {
+  background: #7a4a2e;
+  box-shadow: inset -2px -2px 0 #5c3520;
+}
+
+/* 빈칸 */
+.empty {
+  background: transparent;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.tree.large {
+  transform: scale(2);
+  /* transform-origin: top center; */
+
+  @media screen and (max-width: 640px) {
+    transform: scale(1);
+  }
+}
